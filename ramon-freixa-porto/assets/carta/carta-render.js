@@ -19,7 +19,12 @@
     ['07 — Colheita Tardia | Late Harvest','40'], ['08 — Vinho do Porto | Port Wine','43'], ['09 — Moscatel','46'],
     ['10 — Outros Fortificados | Other Fortified Wines','48'], ['11 — Vinho da Madeira | Madeira Wine','50']
   ];
-  var INTRO_PT = [
+  var LEGAL = [
+    'Preços com IVA incluído à taxa legal em vigor.',
+    'Nenhum prato, produto alimentar ou bebida, incluindo o couvert, pode ser cobrado se não for solicitado pelo cliente ou por ele inutilizado.',
+    'Prices include VAT at the current legal rate.',
+    'No dish, food product or drink, including the couvert, may be charged if it was not ordered or used by the customer.'
+  ];  var INTRO_PT = [
     'Em Portugal, o vinho é uma forma de literatura líquida.',
     'Cada região escreve a sua própria voz, cada produtor lapida o seu estilo, e cada garrafa guarda uma história que só se revela a quem a escuta com atenção.',
     'Tal como na literatura portuguesa, onde a paisagem se torna personagem e o tempo ganha textura, também o vinho português nasce dessa relação íntima entre terra, clima e memória. Dos socalcos do Douro que parecem versos talhados à mão, às brisas atlânticas que moldam vinhos de frescura luminosa; das serras do Dão onde a elegância se esconde em cada detalhe, às planícies do Alentejo onde a amplitude se transforma em generosidade, esta carta é o convite a percorrer o país através dos seus vinhos.',
@@ -101,6 +106,10 @@
       el(p, 'rast idx', r[0], 59.4 + i * 10.45, { left:'40mm' }).dataset.goto = +pg;
       el(p, 'rast idx', pg, 59.4 + i * 10.45, { right:'18mm' }).dataset.goto = +pg;
     });
+    // 11/12/2026: informacoes legais obrigatorias numa lista com precos (IVA e cobranca de produtos nao pedidos)
+    var lg = document.createElement('div'); lg.className = 'legal';
+    lg.innerHTML = LEGAL.map(function(t, i){ return '<p class="' + (i < 2 ? 'pt' : 'en') + (i === 2 ? ' en1' : '') + '">' + t + '</p>'; }).join('');
+    p.appendChild(lg);
     pageNum(p, 4);
 
     function renderContent(pg, n, items, squeeze){

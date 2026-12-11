@@ -45,3 +45,9 @@
 .carta .div-title{ font-size:10.4mm; }
 .carta .div-symbol{ position:absolute; left:94.65mm; top:235.85mm; width:20.7mm; }
 .carta .div-sub{ font-size:9.5mm; }
+/* 11/12/2026: nota legal (IVA e cobranca) no fundo da pagina do indice */
+.carta .legal{ position:absolute; left:var(--left); right:var(--right); top:247mm; font-family:'Bevellier', sans-serif; font-size:2.75mm; line-height:3.45mm; white-space:normal; }
+.carta .legal p{ margin:0; }
+.carta .legal p.pt{ font-weight:440; color:#323232; }
+.carta .legal p.en{ font-weight:330; color:#525252; }
+.carta .legal p.en1{ margin-top:1.8mm; }
