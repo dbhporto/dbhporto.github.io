@@ -181,12 +181,12 @@
   ['pt', 'en', 'es'].forEach(function(l){
     var ls = PRESETS.descoberta[l].pratos.split('\n').filter(function(x){ return x.indexOf('Pâté en croûte') !== 0; });
     ls[0] = '# Welcome drink';
-    PRESETS.passagem[l] = { menu:PRESETS.origem[l].menu, pratos:ls.join('\n') };
+    PRESETS.passagem[l] = { menu:'Réveillon 2027', pratos:ls.join('\n') };
   });
   HARMS.passagem = {};
   ['base', 'premium'].forEach(function(n){
     var p = n === 'premium' ? ' Premium' : '';
-    HARMS.passagem[n] = { nome:{ pt:'Harmonização Passagem de Ano' + p, en:'New Year’s Eve' + p + ' Pairing', es:'Armonía Nochevieja' + p }, vinhos:HARMS.descoberta[n].vinhos };
+    HARMS.passagem[n] = { nome:{ pt:'Harmonização Réveillon' + p, en:'Réveillon' + p + ' Pairing', es:'Armonía Réveillon' + p }, vinhos:HARMS.descoberta[n].vinhos };
   });
   // Origem: bacalhau OU pombo; "ambos" deixa os dois pratos (com "ou") e os dois vinhos
   function pratosDe(id, l, escolha){
@@ -221,7 +221,7 @@
   if (dados.harmNivel === undefined) dados.harmNivel = dados.vinhos.trim() ? '' : 'base';   // guardado antes das harmonizações: não apagar vinhos escritos à mão
   // se o menu veio do pré-preenchimento e os pratos não foram mexidos à mão, usar sempre a versão atual dos pratos
   // (assim uma alteração aos menus neste ficheiro aparece logo, sem ter de voltar a escolher o menu); o mesmo para os vinhos
-  if (dados.menu && dados.preset !== 'passagem') {   // (a Passagem de Ano tem o mesmo nome do Origem)  reconhecer sempre o menu pelo nome (Origem/Descoberta, em qualquer língua)
+  if (dados.menu && dados.preset !== 'passagem') {   // reconhecer sempre o menu pelo nome (Origem/Descoberta, em qualquer língua)
     ['origem', 'descoberta'].forEach(function(id){ ['pt', 'en', 'es'].forEach(function(l){ if (PRESETS[id][l].menu === dados.menu) dados.preset = id; }); });
   }
   if (dados.pratos && dados.pratos.indexOf('|') < 0) dados.pratosEditados = false;   // pratos guardados no formato antigo (sem descrições): atualizar
@@ -325,7 +325,7 @@
     pn.innerHTML =
       '<h1>Menu personalizado (minuta)</h1>' +
       '<p class="ajuda">Preencher e carregar em Imprimir. Na impressora: papel A4 da minuta (face em branco para cima), horizontal, escala 100 %, sem margens. Fica guardado neste computador até carregar em Limpar.</p>' +
-      '<label>Pré-preencher <small>(substitui o nome e os pratos, na língua escolhida)</small></label><select id="f-preset"><option value="">—</option><option value="origem">Origem entre Dois Mares (menu curto)</option><option value="descoberta">Descoberta entre Dois Mares (menu longo)</option><option value="passagem">Passagem de Ano (31 de dezembro)</option></select>' +
+      '<label>Pré-preencher <small>(substitui o nome e os pratos, na língua escolhida)</small></label><select id="f-preset"><option value="">—</option><option value="origem">Origem entre Dois Mares (menu curto)</option><option value="descoberta">Descoberta entre Dois Mares (menu longo)</option><option value="passagem">Réveillon 2027 (31 de dezembro)</option></select>' +
       '<label>Prato principal <small>(só no Origem: muda o prato e o vinho)</small></label><select id="f-escolha"><option value="ambos">Bacalhau ou Pombo (os dois)</option><option value="bacalhau">Bacalhau</option><option value="pombo">Pombo</option></select>' +
       '<label>Harmonização <small>(pré-preenche o título e os vinhos)</small></label><select id="f-harmNivel"><option value="base">Origem / Descoberta</option><option value="premium">Premium</option><option value="">Escrever à mão</option></select>' +
       '<label>Língua dos textos fixos</label><select id="f-lingua"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select>' +
