@@ -175,15 +175,18 @@
     es:{ comecar:'Empezamos', ostra:'Ostra y castaña', bosque:'Bosque de Praia de Mira', marmontanha:'Mar y montaña', bacalhau:'Bacalao Duarte Pinto',
          pombo:'Pichón de Cabeção y foie gras', queijo:'Queso Serra da Estrela', chocolate:'Chocolate, especias y coliflor' }
   };
-  // Passagem de Ano (31/12/2026): o Origem com os snacks no welcome drink e só o bacalhau como prato principal; os textos vêm do Origem
+  // Passagem de Ano (31/12/2026): o Origem com os snacks no welcome drink bacalhau e pombo (os dois servidos) e o queijo da Descoberta; os textos e os vinhos vêm desses menus
   var NOITE = { pt:'Passagem de ano · 31 de dezembro de 2026', en:'New Year’s Eve · 31 December 2026', es:'Nochevieja · 31 de diciembre de 2026' };
   PRESETS.passagem = {};
   ['pt', 'en', 'es'].forEach(function(l){
-    PRESETS.passagem[l] = { menu:PRESETS.origem[l].menu, pratos:pratosDe('origem', l, 'bacalhau').replace(/^# .*/, '# Welcome drink') };
+    var ls = PRESETS.descoberta[l].pratos.split('\n').filter(function(x){ return x.indexOf('Pâté en croûte') !== 0; });
+    ls[0] = '# Welcome drink';
+    PRESETS.passagem[l] = { menu:PRESETS.origem[l].menu, pratos:ls.join('\n') };
   });
   HARMS.passagem = {};
   ['base', 'premium'].forEach(function(n){
-    HARMS.passagem[n] = { nome:HARMS.origem[n].nome, vinhos:HARMS.origem[n].vinhos.filter(function(v){ return v.indexOf('| pombo |') < 0; }) };
+    var p = n === 'premium' ? ' Premium' : '';
+    HARMS.passagem[n] = { nome:{ pt:'Harmonização Passagem de Ano' + p, en:'New Year’s Eve' + p + ' Pairing', es:'Armonía Nochevieja' + p }, vinhos:HARMS.descoberta[n].vinhos };
   });
   // Origem: bacalhau OU pombo; "ambos" deixa os dois pratos (com "ou") e os dois vinhos
   function pratosDe(id, l, escolha){
