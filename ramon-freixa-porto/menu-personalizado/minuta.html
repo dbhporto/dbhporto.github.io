@@ -181,7 +181,7 @@
   ['pt', 'en', 'es'].forEach(function(l){
     var ls = PRESETS.descoberta[l].pratos.split('\n').filter(function(x){ return x.indexOf('Pâté en croûte') !== 0; });
     ls[0] = '# Welcome drink';
-    PRESETS.passagem[l] = { menu:'Réveillon 2027', pratos:ls.join('\n') };
+    PRESETS.passagem[l] = { menu:{ pt:'Menu Réveillon', en:'Réveillon Menu', es:'Menú Réveillon' }[l], pratos:ls.join('\n') };
   });
   HARMS.passagem = {};
   ['base', 'premium'].forEach(function(n){
@@ -325,7 +325,7 @@
     pn.innerHTML =
       '<h1>Menu personalizado (minuta)</h1>' +
       '<p class="ajuda">Preencher e carregar em Imprimir. Na impressora: papel A4 da minuta (face em branco para cima), horizontal, escala 100 %, sem margens. Fica guardado neste computador até carregar em Limpar.</p>' +
-      '<label>Pré-preencher <small>(substitui o nome e os pratos, na língua escolhida)</small></label><select id="f-preset"><option value="">—</option><option value="origem">Origem entre Dois Mares (menu curto)</option><option value="descoberta">Descoberta entre Dois Mares (menu longo)</option><option value="passagem">Réveillon 2027 (31 de dezembro)</option></select>' +
+      '<label>Pré-preencher <small>(substitui o nome e os pratos, na língua escolhida)</small></label><select id="f-preset"><option value="">—</option><option value="origem">Origem entre Dois Mares (menu curto)</option><option value="descoberta">Descoberta entre Dois Mares (menu longo)</option><option value="passagem">Menu Réveillon (31 de dezembro)</option></select>' +
       '<label>Prato principal <small>(só no Origem: muda o prato e o vinho)</small></label><select id="f-escolha"><option value="ambos">Bacalhau ou Pombo (os dois)</option><option value="bacalhau">Bacalhau</option><option value="pombo">Pombo</option></select>' +
       '<label>Harmonização <small>(pré-preenche o título e os vinhos)</small></label><select id="f-harmNivel"><option value="base">Origem / Descoberta</option><option value="premium">Premium</option><option value="">Escrever à mão</option></select>' +
       '<label>Língua dos textos fixos</label><select id="f-lingua"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select>' +
